@@ -1,22 +1,28 @@
 library(tidyverse)
 
-input <- read_lines("2-data_test.txt")
+input <- read_lines("2-data.txt")
 
-instruction <- str_split_1(input,"")
+# Part ONe
+instruction <- str_split_1(input, "")
 
-pattern <- c("r","o","y","g","b","v")
+# Part Two
+instruction <- sort(factor(
+    instruction,
+    levels = c("r", "v", "b", "g", "y", "o")
+))
+
+pattern <- rep(c("r", "o", "y", "g", "b", "v"), 2)
 
 pos <- 1
+moves <- 0
 
-instruction |> map(\(x){
-    loc <- which (pattern[pos %% 6 + 1:6] == x)
-    if(length(loc) == 0) {
-        print("not in bare")
-        pos <<- pos + 6 + (6 - pos)
-        loc <<- which (pattern[pos %% 6:6] == x)
-    } 
-    pos <<- pos + loc[1]
-    print(pos)
-})
 
-print(pos)
+instruction |>
+    map(\(x) {
+        loc <- which(pattern[(pos %% 12) + 1:12] == x)[1]
+        pos <<- which(pattern == x)[1]
+        moves <<- moves + loc[1]
+        # print(paste("pos = ", pos, "letter = ", x, "loc = ", loc[1]))
+    })
+
+print(moves)

@@ -19,5 +19,5 @@ edgedata <- input |>
 lightgrid <- edgedata |> graph_from_data_frame(directed = F)
 lightgrid |> graph_center()
 
-lightgrid |> add_layout_(on_grid()) |> plot()
-plot(lightgrid)
+layout <- lightgrid |> layout_on_grid(dim=2) 
+plot(lightgrid, layout = layout)

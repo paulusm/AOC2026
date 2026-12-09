@@ -9,7 +9,10 @@ presses <- permutations(length(ops), 3, ops )
 
 doOp <- function(tot, opp){
    opp <- op |> str_replace("[") |> str_replace("]")
-   case(op)
+   oppType <- str_match(opp,"([//*///]?)([0-9]->[0-9]|[0-9]|oct|bksp)") 
+   case_when (
+     
+   )
 }
 
 presses |> as_tibble() |>  pmap(\(V1, V2, V3){
